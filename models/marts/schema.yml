@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: mart_regulatory_risk_dashboard
+    description: "Executive dashboard model summarizing report health and regulatory issue exposure"
+    columns:
+      - name: report_name
+        description: "Business-facing report name"
+        data_tests: [not_null, unique]
+      - name: regulatory_priority
+        description: "Priority band indicating regulatory sensitivity"
+      - name: report_type
+        description: "Type of report or submission"
+      - name: reporting_frequency
+        description: "How often the report is produced"
+      - name: total_issues
+        description: "Number of open or historical issues linked to the report"
+      - name: high_severity_issues
+        description: "Count of high-severity issues affecting the report"
+      - name: escalated_issues
+        description: "Count of escalated issues affecting the report"
+      - name: ownership_gap_issues
+        description: "Count of issues missing clear accountable ownership"
+      - name: overdue_issues
+        description: "Count of issues beyond their remediation due date"
+      - name: report_health_status
+        description: "Executive health label derived from issue severity and issue count"
+        data_tests:
+          - accepted_values:
+              values: ['At Risk', 'Watch', 'Healthy']
+
+  - name: mart_operational_issue_dashboard
+    description: "Operational dashboard model for issue workflow, ownership, and aging"
+    columns:
+      - name: issue_id
+        description: "Unique issue identifier"
+        data_tests: [not_null, unique]
+      - name: cde_id
+        description: "Critical data element linked to the issue"
+      - name: cde_name
+        description: "Business-facing critical data element name"
+      - name: risk_domain
+        description: "Risk domain associated with the issue"
+      - name: regulation_reference
+        description: "Regulatory framework impacted by the issue"
+      - name: criticality
+        description: "Criticality tier of the affected data element"
+      - name: issue_type
+        description: "Type of data quality defect observed"
+      - name: source_system
+        description: "System where the issue originated"
+      - name: owner_team
+        description: "Team accountable for remediation"
+      - name: assigned_to
+        description: "Named assignee for remediation"
+      - name: affected_report_name
+        description: "Report or submission impacted by the issue"
+      - name: business_impact
+        description: "Business consequence of the issue"
+      - name: regulatory_impact
+        description: "Regulatory consequence of the issue"
+      - name: severity
+        description: "Severity rating used for prioritization"
+        data_tests: [not_null]
+      - name: impact_level
+        description: "Business impact band used in dashboard rollups"
+      - name: status
+        description: "Current workflow status of the issue"
+        data_tests: [not_null]
+      - name: detected_date
+        description: "Date the issue was first identified"
+      - name: due_date
+        description: "Target remediation date"
+      - name: resolved_date
+        description: "Date the issue was resolved when applicable"
+      - name: issue_summary
+        description: "Short narrative describing the defect"
+      - name: ownership_gap_flag
+        description: "Flag showing whether clear ownership is missing"
+      - name: overdue_flag
+        description: "Flag showing whether the issue is overdue"
+
+  - name: mart_lineage_traceability
+    description: "Lineage and traceability model for critical data elements"
+    columns:
+      - name: cde_id
+        description: "Critical data element identifier"
+        data_tests: [not_null]
+      - name: cde_name
+        description: "Business-facing critical data element name"
+        data_tests: [not_null]
+      - name: source_system
+        description: "Source system at the start of the lineage chain"
+      - name: source_object
+        description: "Source object feeding downstream transformations"
+      - name: transformation_layer
+        description: "Transformation layer through which the data passes"
+      - name: dashboard_asset
+        description: "Dashboard or analytics asset consuming the data"
+      - name: report_name
+        description: "Report linked to the lineage path"
+      - name: risk_domain
+        description: "Risk domain associated with the critical data element"
+      - name: regulation_reference
+        description: "Regulatory framework tied to the critical data element"
+      - name: criticality
+        description: "Criticality tier used to prioritize traceability"
+      - name: owner_team
+        description: "Team accountable for the upstream source system"
+      - name: owner_contact
+        description: "Primary contact for lineage and remediation follow-up"

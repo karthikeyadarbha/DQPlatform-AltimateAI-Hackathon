@@ -1,0 +1,16 @@
+# Python / virtual env
+.venv/
+__pycache__/
+*.pyc
+
+# dbt generated artifacts
+target/
+logs/
+dbt_packages/
+
+# Local OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Optional local-only copies
+*.log

@@ -1,0 +1,8 @@
+risk_control_tower:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "risk_control_tower.duckdb"
+      threads: 4
+      schema: main

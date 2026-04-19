@@ -1,0 +1,114 @@
+version: 2
+
+sources:
+  - name: raw_data
+    schema: main
+    tables:
+      - name: raw_cde_inventory
+      - name: raw_system_ownership
+      - name: raw_cde_lineage
+      - name: raw_dq_issues
+      - name: raw_regulatory_reports
+
+models:
+  - name: stg_cde_inventory
+    description: "Critical data element inventory for the risk data quality control tower"
+    columns:
+      - name: cde_id
+        description: "Unique critical data element identifier"
+        data_tests: [not_null, unique]
+      - name: cde_name
+        description: "Business name of the critical data element"
+        data_tests: [not_null]
+      - name: risk_domain
+        description: "Risk domain associated with the critical data element"
+      - name: regulation_reference
+        description: "Primary regulatory framework linked to the critical data element"
+      - name: criticality
+        description: "Criticality tier used to prioritize data quality remediation"
+      - name: business_definition
+        description: "Business definition describing the meaning of the critical data element"
+
+  - name: stg_system_ownership
+    description: "System ownership reference used to assign accountable teams and contacts"
+    columns:
+      - name: source_system
+        description: "Upstream system that owns or produces the data"
+        data_tests: [not_null, unique]
+      - name: owner_team
+        description: "Team accountable for data quality in the source system"
+      - name: owner_contact
+        description: "Primary contact for remediation coordination"
+
+  - name: stg_cde_lineage
+    description: "Lineage paths from critical data elements to reports and dashboards"
+    columns:
+      - name: cde_id
+        description: "Critical data element flowing through the lineage path"
+        data_tests: [not_null]
+      - name: source_system
+        description: "System where the lineage path begins"
+      - name: source_object
+        description: "Source table or object feeding the downstream flow"
+      - name: transformation_layer
+        description: "Transformation layer or processing zone in the lineage path"
+      - name: dashboard_asset
+        description: "Dashboard or analytical asset consuming the data"
+      - name: report_name
+        description: "Regulatory or management report linked to the data flow"
+
+  - name: stg_dq_issues
+    description: "Raw data quality issues staged for workflow and dashboarding"
+    columns:
+      - name: issue_id
+        description: "Unique issue identifier"
+        data_tests: [not_null, unique]
+      - name: cde_id
+        description: "Critical data element linked to the issue"
+        data_tests: [not_null]
+      - name: issue_type
+        description: "Type of data quality defect observed"
+      - name: source_system
+        description: "System where the issue was detected"
+      - name: affected_report_name
+        description: "Report or submission impacted by the issue"
+      - name: business_impact
+        description: "Plain-language summary of the business consequence"
+      - name: regulatory_impact
+        description: "Plain-language summary of the regulatory consequence"
+      - name: severity
+        description: "Severity rating used for prioritization"
+        data_tests: [not_null]
+      - name: impact_level
+        description: "Business impact band used in dashboard rollups"
+      - name: status
+        description: "Current workflow status of the issue"
+        data_tests: [not_null]
+      - name: owner_team
+        description: "Accountable team currently assigned to the issue"
+      - name: assigned_to
+        description: "Named individual currently assigned to the issue"
+      - name: detected_date
+        description: "Date the issue was first identified"
+      - name: due_date
+        description: "Target remediation date"
+      - name: resolved_date
+        description: "Date the issue was resolved, when applicable"
+      - name: issue_summary
+        description: "Short narrative describing the defect"
+
+  - name: stg_regulatory_reports
+    description: "Reference list of regulatory and management reports monitored by the control tower"
+    columns:
+      - name: report_id
+        description: "Unique report identifier"
+        data_tests: [not_null, unique]
+      - name: report_name
+        description: "Business-facing report name"
+        data_tests: [not_null]
+      - name: regulatory_priority
+        description: "Priority band indicating regulatory sensitivity"
+      - name: report_type
+        description: "Type of report or submission"
+      - name: reporting_frequency
+        description: "How often the report is produced"

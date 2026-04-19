@@ -1,0 +1,22 @@
+# dbt project configuration
+name: 'risk_control_tower'
+version: '1.0.0'
+config-version: 2
+
+profile: 'risk_control_tower'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+models:
+  risk_control_tower:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
